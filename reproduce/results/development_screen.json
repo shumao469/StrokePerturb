@@ -1,0 +1,231 @@
+{
+  "models": [
+    {
+      "family": "GO",
+      "model": "pred_plain",
+      "raw_mse": 0.0034767381281603595,
+      "centred_mse": 0.0032460190553422344,
+      "raw_gain_pct": -0.010824250013108383,
+      "centred_gain_pct": -0.016251877912343282,
+      "median_rms_ratio_pct": 0.11100446551917481,
+      "median_cosine": -0.0042242740902658105,
+      "defined_cosine_rows": 314.0
+    },
+    {
+      "family": "GO",
+      "model": "pred_reliable",
+      "raw_mse": 0.0034767070923440503,
+      "centred_mse": 0.003245979677418175,
+      "raw_gain_pct": -0.009931482868741348,
+      "centred_gain_pct": -0.015038566374725448,
+      "median_rms_ratio_pct": 0.06345619309992293,
+      "median_cosine": -0.0026934926456705977,
+      "defined_cosine_rows": 354.0
+    },
+    {
+      "family": "GO",
+      "model": "pred_reliable_raw",
+      "raw_mse": 0.0034766950002312804,
+      "centred_mse": 0.003246043438278623,
+      "raw_gain_pct": -0.009583644716881778,
+      "centred_gain_pct": -0.017003164292916928,
+      "median_rms_ratio_pct": 0.5709716491008048,
+      "median_cosine": 6.944378621003914e-05,
+      "defined_cosine_rows": 462.0
+    },
+    {
+      "family": "GO",
+      "model": "pred_replicate",
+      "raw_mse": 0.003476711001282944,
+      "centred_mse": 0.0032459846933549775,
+      "raw_gain_pct": -0.010043926252834012,
+      "centred_gain_pct": -0.015193117284661994,
+      "median_rms_ratio_pct": 0.0610152216817411,
+      "median_cosine": -0.0028664043005916934,
+      "defined_cosine_rows": 354.0
+    },
+    {
+      "family": "GO",
+      "model": "pred_ridge",
+      "raw_mse": 0.003476637202474144,
+      "centred_mse": 0.0032459216788288414,
+      "raw_gain_pct": -0.007921051470582974,
+      "centred_gain_pct": -0.013251515399215208,
+      "median_rms_ratio_pct": 0.06623604690256857,
+      "median_cosine": -0.00041763482325561635,
+      "defined_cosine_rows": 263.0
+    },
+    {
+      "family": "GO",
+      "model": "pred_ridge_raw",
+      "raw_mse": 0.0034841834100109103,
+      "centred_mse": 0.0032537783319640198,
+      "raw_gain_pct": -0.22499303328042952,
+      "centred_gain_pct": -0.25533050060793094,
+      "median_rms_ratio_pct": 4.751283677317488,
+      "median_cosine": -0.00022512684619909474,
+      "defined_cosine_rows": 462.0
+    },
+    {
+      "family": "GO",
+      "model": "pred_shared",
+      "raw_mse": 0.0034767045263955645,
+      "centred_mse": 0.003245972315426533,
+      "raw_gain_pct": -0.009857671550905778,
+      "centred_gain_pct": -0.014811728886154896,
+      "median_rms_ratio_pct": 0.04482259719932633,
+      "median_cosine": -0.0031328486655108397,
+      "defined_cosine_rows": 314.0
+    },
+    {
+      "family": "GO",
+      "model": "pred_shared_raw",
+      "raw_mse": 0.003476697788820309,
+      "centred_mse": 0.0032460168332914033,
+      "raw_gain_pct": -0.00966386044694012,
+      "centred_gain_pct": -0.016183412141868025,
+      "median_rms_ratio_pct": 0.5047941717638482,
+      "median_cosine": 0.00033818862901750075,
+      "defined_cosine_rows": 462.0
+    },
+    {
+      "family": "GO",
+      "model": "pred_stable",
+      "raw_mse": 0.0034766178450336216,
+      "centred_mse": 0.0032458860230471266,
+      "raw_gain_pct": -0.007364221041994412,
+      "centred_gain_pct": -0.012152890411476491,
+      "median_rms_ratio_pct": 0.007733381020415627,
+      "median_cosine": -0.0009355504675768908,
+      "defined_cosine_rows": 248.0
+    },
+    {
+      "family": "NTC0",
+      "model": "pred_ctx_mix",
+      "raw_mse": 0.0034766986404001546,
+      "centred_mse": 0.003245997793135614,
+      "raw_gain_pct": -0.009688356741799353,
+      "centred_gain_pct": -0.015596747373503028,
+      "median_rms_ratio_pct": 0.0,
+      "median_cosine": -0.008228789369718922,
+      "defined_cosine_rows": 205.0
+    },
+    {
+      "family": "NTC0",
+      "model": "pred_ctx_mix_fixed",
+      "raw_mse": 0.003477134694990396,
+      "centred_mse": 0.0032464677717470368,
+      "raw_gain_pct": -0.022231774560599327,
+      "centred_gain_pct": -0.03007771571528206,
+      "median_rms_ratio_pct": 0.34301412518677254,
+      "median_cosine": -0.008288987102460985,
+      "defined_cosine_rows": 462.0
+    },
+    {
+      "family": "NTC0",
+      "model": "pred_ctx_pool",
+      "raw_mse": 0.0034766461243454813,
+      "centred_mse": 0.0032458877204258516,
+      "raw_gain_pct": -0.008177695391808903,
+      "centred_gain_pct": -0.012205189999114907,
+      "median_rms_ratio_pct": 0.0,
+      "median_cosine": -0.013912174640021664,
+      "defined_cosine_rows": 140.0
+    },
+    {
+      "family": "NTC0",
+      "model": "pred_ctx_pool_fixed",
+      "raw_mse": 0.0034767164617490907,
+      "centred_mse": 0.0032459943697555537,
+      "raw_gain_pct": -0.010201000412579653,
+      "centred_gain_pct": -0.015491266279088478,
+      "median_rms_ratio_pct": 0.17683781800036785,
+      "median_cosine": -0.008627125704602714,
+      "defined_cosine_rows": 462.0
+    },
+    {
+      "family": "NTC0",
+      "model": "pred_ctx_ridge",
+      "raw_mse": 0.003476640602900585,
+      "centred_mse": 0.0032459074129594545,
+      "raw_gain_pct": -0.008018867135328733,
+      "centred_gain_pct": -0.01281195581515071,
+      "median_rms_ratio_pct": 0.0,
+      "median_cosine": 0.00019420216602018171,
+      "defined_cosine_rows": 221.0
+    },
+    {
+      "family": "NTC0",
+      "model": "pred_ctx_ridge_fixed",
+      "raw_mse": 0.003501860194169545,
+      "centred_mse": 0.0032701182820272243,
+      "raw_gain_pct": -0.7334781962771819,
+      "centred_gain_pct": -0.758796602725953,
+      "median_rms_ratio_pct": 6.2347283127999145,
+      "median_cosine": 0.00027487420238319433,
+      "defined_cosine_rows": 462.0
+    },
+    {
+      "family": "ROUTE",
+      "model": "pred_global",
+      "raw_mse": 0.00347694842542455,
+      "centred_mse": 0.003246252389126001,
+      "raw_gain_pct": -0.016873599131139727,
+      "centred_gain_pct": -0.023441352185571418,
+      "median_rms_ratio_pct": 0.2642637708749422,
+      "median_cosine": -0.004335687499229758,
+      "defined_cosine_rows": 462.0
+    },
+    {
+      "family": "ROUTE",
+      "model": "pred_norm",
+      "raw_mse": 0.003477135533955195,
+      "centred_mse": 0.0032465938480997604,
+      "raw_gain_pct": -0.022255907974710887,
+      "centred_gain_pct": -0.033962376906382374,
+      "median_rms_ratio_pct": 0.7992760180502473,
+      "median_cosine": -0.002369669684403165,
+      "defined_cosine_rows": 462.0
+    },
+    {
+      "family": "ROUTE",
+      "model": "pred_route",
+      "raw_mse": 0.0034771462094957675,
+      "centred_mse": 0.003246647313637273,
+      "raw_gain_pct": -0.022562997428288156,
+      "centred_gain_pct": -0.03560975561103241,
+      "median_rms_ratio_pct": 0.8524056682820975,
+      "median_cosine": -0.003183951127067824,
+      "defined_cosine_rows": 462.0
+    },
+    {
+      "family": "ROUTE",
+      "model": "pred_route_control",
+      "raw_mse": 0.0034766759813046563,
+      "centred_mse": 0.003245848078357934,
+      "raw_gain_pct": -0.00903655187929342,
+      "centred_gain_pct": -0.01098373966805788,
+      "median_rms_ratio_pct": 0.7182211405018931,
+      "median_cosine": 0.004464895029800203,
+      "defined_cosine_rows": 462.0
+    }
+  ],
+  "notes": {
+    "scope": "Historical joint development holdout, reused for exploratory screening",
+    "queries": 462,
+    "mice": 7,
+    "targets": 156,
+    "genes": 19070,
+    "gain": "100 * (1 - model MSE / historical reference MSE)",
+    "raw_reference": "low_rank_selected_average",
+    "centred_reference": "full_RNA_selected_average",
+    "threshold_pct": 1,
+    "passed_both": 0,
+    "families": {
+      "GO": "Gene ontology and repeatability weighting",
+      "NTC0": "Control subclass features",
+      "ROUTE": "Conditional weighting of fixed predictors"
+    },
+    "limitations": "No independent external validation. Cosine is undefined for zero forecasts."
+  }
+}
