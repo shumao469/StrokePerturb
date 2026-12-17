@@ -20,6 +20,21 @@ python -m pip install -e .
 
 The joint-holdout diagnostics use NumPy. Install the public replay dependencies with `python -m pip install -e ".[reproduce]"`.
 
+## Streamlit dashboard
+
+Run the research dashboard locally
+
+```bash
+python -m pip install -r requirements.txt
+python -m streamlit run streamlit_app.py
+```
+
+The dashboard explores aggregate joint-holdout development results and supports
+component calibration, prediction and scoring. The 19 experimental configurations
+remain separate from the default model. See the [deployment guide](docs/streamlit.md)
+and [development results](reproduce/results/development_screen.json).
+Cloud uploads are processed on the server. Use local execution for restricted data.
+
 ## Model input
 
 The command-line interface accepts `.npz` files containing aligned response components. Each row represents one animal–target population.
