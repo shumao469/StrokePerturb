@@ -33,6 +33,7 @@ The dashboard explores aggregate joint-holdout development results and supports
 component calibration, prediction and scoring. The 19 experimental configurations
 remain separate from the default model. See the [deployment guide](docs/streamlit.md)
 and [development results](reproduce/results/development_screen.json).
+Experimental component helpers for cross-animal reliability, target-kernel regression, subclass tilts and shared weighting are in `strokeperturb.experimental`. These helpers require independently constructed training folds and do not reproduce the complete screening pipeline on their own.
 Cloud uploads are processed on the server. Use local execution for restricted data.
 
 ## Model input
