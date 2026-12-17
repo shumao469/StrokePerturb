@@ -24,7 +24,7 @@ with bench:
     st.caption("Exploratory comparisons on reused development data. Independent external outcomes remain sealed.")
     selected = st.multiselect("Model families", sorted(df["family"].unique()), default=sorted(df["family"].unique()))
     shown = df[df.family.isin(selected)]
-    st.dataframe(shown, hide_index=True, use_container_width=True)
+    st.dataframe(shown, hide_index=True, width="stretch")
     if not shown.empty:
         st.subheader("MSE gain against historical strong references (%)")
         st.bar_chart(shown.set_index("model")[["raw_gain_pct", "centred_gain_pct"]])
