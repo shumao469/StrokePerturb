@@ -8,6 +8,44 @@ StrokePerturb predicts RNA changes for animal–target populations and evaluates
 
 [Model specification](docs/model.md) · [Benchmark results](reproduce/results/README.md) · [Reproduction guide](reproduce/README.md)
 
+## Known-target response in a held-out mouse
+
+The [repeated-target estimator](docs/repeated_target.md) uses matched control
+expression and responses measured for the same target in at least two
+training mice. It predicts the targeted gene's own RNA change for a new
+mouse. The following commands fit the variance-component estimator and
+predict a query CSV, using mean per-nucleus log1p counts per 10,000 as the
+declared input scale.
+
+```bash
+python -m strokeperturb.repeated_target fit training.csv model.json --scale mean-log1p-CP10K
+python -m strokeperturb.repeated_target predict model.json queries.csv predictions.csv --scale mean-log1p-CP10K
+python -m unittest discover -s tests -v
+```
+
+In a same-study development comparison involving 26 mice, 147 previously
+measured targets and 1,140 eligible mouse–target pairs, target-weighted MSE
+was 0.007516 for the estimator and 0.007728 for four-input ridge using the
+same support information, a reduction of 2.74%. A related leave-one-mouse-out
+analysis of 19 overlapping mice gave a 2.49% reduction. The 95% fixed-prediction
+cluster-resampling interval for the three-group comparison was 0.63% to
+4.96% by mouse and −0.37% to 5.96% by target. These analyses share animals
+and are development evaluations. They do not establish an independently
+validated gain or stable improvement exceeding 1%.
+
+The target-gene task has a different endpoint and training information from
+the masked transcriptome-wide joint animal–target holdout. See the
+[development comparison and replay instructions](reproduce/known_target/README.md)
+and the [joint-holdout diagnostics](reproduce/joint_holdout/README.md)
+for evaluation details.
+
+## Windows desktop
+
+The Windows 64-bit desktop application trains and predicts from CSV files.
+The source, build command and synthetic examples are in
+[desktop](desktop/README.md). The executable runs locally without a separate
+Python installation.
+
 ## Installation
 
 Python 3.11 or later. The core and reproduction scripts run on CPU.
@@ -48,6 +86,7 @@ The command-line interface accepts `.npz` files containing aligned response comp
 | `truth` | Observed RNA change on the same axes. Supply it for calibration and scoring. The prediction input omits this key. |
 
 In the original assay, separate halves of matched non-targeting controls serve the query and evaluation stages. Full replay of the original mouse checkpoint requires its scope-specific upstream inputs and audit workflow. See the [model specification](docs/model.md) for data shapes, control construction, and endpoint definitions.
+
 
 ## Features
 
@@ -97,8 +136,8 @@ Run `python -m strokeperturb demo` for a CPU example. The [aggregate benchmark t
 
 | Benchmark | Main comparison |
 | --- | --- |
-| Mouse brain, out-of-fold development | All 12 comparisons improved on the matched no-change reference. Two narrowly improved on the strongest prespecified reference, and 0/12 reached the prespecified 1% gain. |
-| Mouse brain, nested joint holdout | On 56 populations from two mice and 40 targets, the selected forecast matched the same-input full-gene residual. The median predicted-to-measured RMS amplitude ratio was 0.103% and the median gene-wise cosine was −0.0012. |
+| Mouse brain, out-of-fold development | Animal, target and joint holdouts for masked transcriptome-wide responses. |
+| Mouse brain, nested joint holdout | Matched full-gene response evaluation with both animals and targets held out. |
 | Norman K562 gene pairs | A fitted linear correction lowered MSE by 29.8% versus summing the measured constituent responses. |
 | ComboSciPlex A549 drug pairs | With measured constituent responses, the fitted linear reference gave the lowest mean MSE across seven held-out pairs. |
 
@@ -125,3 +164,6 @@ Copyright, Fudan University, Xulab. shumaoxu@fudan.edu.cn
 Use [GitHub Issues](https://github.com/shumao469/StrokePerturb/issues) for questions and reproducibility reports.
 
 [Project illustration](https://github.com/user-attachments/assets/e9ae24e1-55e5-4297-8762-18919caefb94)
+
+
+
