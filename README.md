@@ -41,7 +41,9 @@ for evaluation details.
 
 ## Windows desktop
 
-The Windows 64-bit desktop application trains and predicts from CSV files.
+[Download StrokePerturb.exe for Windows 64-bit](https://github.com/shumao469/StrokePerturb/releases/latest/download/StrokePerturb.exe) — no Python installation required.
+
+The desktop application trains and predicts from CSV files.
 The source, build command and synthetic examples are in
 [desktop](desktop/README.md). The executable runs locally without a separate
 Python installation.

@@ -1,43 +1,51 @@
-# StrokePerturb Windows desktop
+# StrokePerturb Windows 64-bit
 
-The desktop tool fits and applies the known-target estimator. It accepts
-population summaries from a consistent assay, brain region, cell subclass,
-control design and normalization. Predictions describe the perturbed gene's
-own RNA response in a new mouse for a target measured in at least two other
-training mice.
+[Download the Windows executable](https://github.com/shumao469/StrokePerturb/releases/latest/download/StrokePerturb.exe)
 
-## Run
+## Scope
 
-Double-click `StrokePerturb.exe`. On **Train**, select a CSV with columns
-`mouse,target,x,y` and a new model JSON path. On **Predict**, select the
-model, a CSV with `mouse,target,x`, and a new output CSV path.
+The desktop application predicts the targeted gene's own RNA change in a new
+mouse for a target measured in at least two other training mice. It uses
+precomputed population summaries. It does not predict unseen targets or a
+whole-transcriptome response. The known-target endpoint differs from the
+original joint-holdout transcriptome benchmark.
 
-The input `x` is the mean of per-nucleus log1p counts per 10,000 in the
-NTC0 control subset. The training `y` is the treated mean minus the
-mean from the disjoint NTC1 control subset, on the same scale. Use unique
-animal identifiers across all training and query sources. The application
-rejects duplicate queries, overlapping training mice and targets with fewer
-than two training animals.
+## Quick start
 
-The `examples` folder contains artificial data for an interface check.
-Train a model on `synthetic_training.csv`, then predict
-`synthetic_queries.csv`. The numbers are synthetic and are not a benchmark.
-The Windows executable runs without a separate Python installation. Its
-temporary files use the Windows TEMP directory while it is running. Set
-`TEMP` and `TMP` to a writable drive before launch when needed.
+1. Download and run StrokePerturb.exe on 64-bit Windows. Python is not required.
+2. In **使用指南 / Guide**, export synthetic CSV examples to an empty folder.
+3. In **训练 / Train**, select the training CSV and a new model JSON filename.
+4. In **预测 / Predict**, select the model, query CSV and a new output CSV filename.
+5. Open the output folder from the application to inspect predictions.
 
-## Build on Windows
+Training CSV: `mouse,target,x,y`. Query CSV: `mouse,target,x`.
+Use UTF-8 with a comma delimiter. The x value is mean per-nucleus
+log1p(CP10K) target expression in NTC0. The training y value is treated mean
+minus the disjoint NTC1 control mean on the same scale. Use matching brain
+region, subclass, assay and control definitions across rows. Supply one row
+per mouse–target pair and globally unique mouse identifiers. Query mice must
+be absent from training. Each queried target requires at least two training
+mice. Output includes `support_mice` and `predicted_change`.
 
-From the repository root, use 64-bit Python 3.11 or newer
+Example data are synthetic and are provided for software checks. Model JSON
+contains training mouse identifiers and target summaries. Store it securely.
+Windows may display a SmartScreen warning for the unsigned executable.
+The one-file application extracts runtime files into Windows TEMP while
+running. To use another drive, set TEMP and TMP in a PowerShell session before
+launching the executable from that session.
+
+## Build and test
+
+From the repository root, with 64-bit Python 3.11 or newer
 
 ```powershell
 python -m pip install -e .
 python -m pip install pyinstaller
 powershell -ExecutionPolicy Bypass -File desktop/build.ps1
+python -m unittest discover -s tests -v
 ```
 
-The output is `desktop/dist/StrokePerturb.exe`. Run the package tests with
-`python -m unittest discover -s tests -v`. See
-[known-target evaluation](../reproduce/known_target/README.md) for the study
-design and performance. The trained model includes training-mouse IDs and
-target statistics, so handle model files as research data.
+The build writes `desktop/dist/StrokePerturb.exe`. Build caches stay under
+`desktop/build-temp`. Source is in [desktop.py](desktop.py).
+See [evaluation](../reproduce/known_target/README.md) for matched comparisons,
+uncertainty and reproduction instructions.
