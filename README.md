@@ -1,12 +1,68 @@
 # StrokePerturb
 
-**Transcriptomic perturbation prediction across animals and targets**
+**Animal-level transcriptomic perturbation prediction for stroke research**
 
-StrokePerturb predicts RNA changes for animal–target populations and evaluates whether low prediction error coincides with recovery of the measured response. It separates a low-rank response from composition-associated and residual RNA changes, then calibrates their contributions inside the training folds. The mouse brain benchmark uses an in vivo Perturb-seq atlas. Separately measured stroke profiles identify tissue regions, sampling times and intervention contrasts for validation.
+StrokePerturb asks whether a model can recover the direction and magnitude of
+an RNA response when both the animal and the perturbation target are held out.
+It evaluates population-level responses using matched control RNA and target
+descriptors. Mouse brain Perturb-seq provides the joint-holdout benchmark.
+Separately measured stroke profiles provide tissue and intervention context
+for future tests in injured brain.
 
-![StrokePerturb architecture. A matched non-targeting control subset and a target descriptor enter the response heads. Inner training folds select the component weights. Fixed predictions are scored against an RNA contrast defined with a disjoint control subset.](docs/strokeperturb-overview.svg)
+![StrokePerturb model architecture](docs/strokeperturb-overview.svg)
 
-[Model specification](docs/model.md) · [Benchmark results](reproduce/results/README.md) · [Reproduction guide](reproduce/README.md)
+[Model specification](docs/model.md) · [Results and source tables](reproduce/results/README.md) · [Reproduction guide](reproduce/README.md) · [Windows download](https://github.com/shumao469/StrokePerturb/releases/latest/download/StrokePerturb.exe)
+
+## What the work contributes
+
+- **Animal and target holdouts.** Each query represents an animal–target
+  population. Joint splits exclude both identities from fitting. Disjoint
+  non-targeting control subsets provide query context and the measured contrast.
+- **Interpretable response components.** A low-rank response and full-gene
+  composition-associated and residual RNA terms are calibrated within training
+  folds. Matched references test which components contribute to prediction.
+- **Response-sensitive evaluation.** Target-weighted mean squared error is
+  accompanied by amplitude, signed cosine, gene ranking and cross-mouse
+  agreement. This distinguishes a reduction in error from recovery of the
+  measured response.
+- **A complementary repeated-target task.** When a target has been measured
+  in other animals, a separate estimator uses those replicates to predict the
+  targeted gene's own response in a new mouse.
+
+## Results at a glance
+
+| Task | Comparison and scope |
+| --- | --- |
+| Mouse brain, joint holdout | In 56 populations from two mice and 40 targets, the calibrated forecast matched the same-input full-gene reference. Median predicted-to-observed RMS amplitude was 0.103% and median gene-wise cosine was −0.0012. |
+| Known-target transfer | Across three source-group holdouts, 26 mice, 147 targets and 1,140 eligible pairs, target-weighted MSE fell by 2.74% versus four-input ridge. These are same-study development results with measured target support. |
+| K562 gene pairs | Fitted linear ridge reduced MSE by 29.8% relative to adding measured single-gene effects across 131 held-out pairs. The rank-16 adaptation selected the ridge forecast. |
+| A549 drug pairs | Fitted linear regression gave the lowest mean error among evaluated methods across seven held-out pairs with measured single-agent responses. |
+
+The nested mouse block overlaps the canonical development set. The known-target
+analysis uses a different endpoint and measured support for the same target.
+See [aggregate results](reproduce/results/README.md) and
+[known-target uncertainty and replay](reproduce/known_target/README.md).
+
+## Reproduce a first result
+
+Use Python 3.11 or newer from the repository root. The synthetic demo and tests
+run locally on CPU.
+
+```bash
+git clone https://github.com/shumao469/StrokePerturb.git
+cd StrokePerturb
+python -m pip install -e .
+python -m strokeperturb demo
+python -m unittest discover -s tests -v
+```
+
+For the manuscript comparisons, use the [reproduction guide](reproduce/README.md).
+It lists public data sources, input requirements, commands and figure mappings.
+The [joint-holdout guide](reproduce/joint_holdout/README.md) specifies the
+ordered scored arrays required for numerical replay. The
+[known-target guide](reproduce/known_target/README.md) describes replay from
+the local frozen development blocks. Aggregate tables are available directly
+in the repository.
 
 ## Known-target response in a held-out mouse
 
