@@ -33,7 +33,7 @@ for future tests in injured brain.
 
 | Task | Comparison and scope |
 | --- | --- |
-| Mouse brain, joint holdout | In 56 populations from two mice and 40 targets, the calibrated forecast matched the same-input full-gene reference. Median predicted-to-observed RMS amplitude was 0.103% and median gene-wise cosine was −0.0012. |
+| Mouse brain, joint holdout | In 56 populations from two mice and 40 targets, the calibrated forecast matched the same-input full-gene reference. Median predicted-to-observed RMS amplitude was 0.103%. |
 | Known-target transfer | Across three source-group holdouts, 26 mice, 147 targets and 1,140 eligible pairs, target-weighted MSE fell by 2.74% versus four-input ridge. These are same-study development results with measured target support. |
 | K562 gene pairs | Fitted linear ridge reduced MSE by 29.8% relative to adding measured single-gene effects across 131 held-out pairs. The rank-16 adaptation selected the ridge forecast. |
 | A549 drug pairs | Fitted linear regression gave the lowest mean error among evaluated methods across seven held-out pairs with measured single-agent responses. |
@@ -45,9 +45,7 @@ See [aggregate results](reproduce/results/README.md) and
 
 ## Reproduce a first result
 
-Use Python 3.11 or newer from the repository root. The synthetic demo and tests
-run locally on CPU.
-
+Use Python 3.11 or newer from the repository root. 
 ```bash
 git clone https://github.com/shumao469/StrokePerturb.git
 cd StrokePerturb
